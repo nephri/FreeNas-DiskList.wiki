@@ -1,4 +1,3 @@
-``
 disklist.pl [-i:<class> <entity>] [-fs:<fstype>] [-disk:<disktype>] [-multi[:<multitype>]] [-o:<otype>] [-c:<columns>] [-all] [-long] [-short] [-h]
 
    List informations of detected disks from a single command by grabbing and merging theses informations from multiples standard FreeBSD tools:
@@ -93,4 +92,3 @@ disklist.pl [-i:<class> <entity>] [-fs:<fstype>] [-disk:<disktype>] [-multi[:<mu
 
     -h
           Print this help.
-``
