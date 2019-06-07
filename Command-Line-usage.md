@@ -1,5 +1,5 @@
- disklist.pl [-i:<class> <entity>]* [-fs:<fstype>]* [-disk:<disktype>]* [-multi[:<multitype>] [-o:<otype>] [-c:<columns>]* [-all] [-long] [-short] [-smartctl] [-h]
-   version 1.1
+`disklist.pl [-i:<class> <entity>]* [-fs:<fstype>]* [-disk:<disktype>]* [-multi[:<multitype>] [-o:<otype>] [-c:<columns>]* [-all] [-long] [-short] [-smartctl] [-h]`
+   `version 1.1`
 
    List informations of detected disks from a single command by grabbing and merging theses informations from multiples standard FreeBSD tools:
             > geom disk list
