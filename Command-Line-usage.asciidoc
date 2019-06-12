@@ -1,3 +1,4 @@
+```javascript
 disklist.pl [-i:<class> <entity>]* [-fs:<fstype>]* [-disk:<disktype>]* [-nolabel] [-multi[:<multitype>]* [-o:<otype>] [-c:<columns>]* [-sort:<column>]* [-all] [-long] [-short] [-static] [-smartctl] [-locate[:<duration]] [-h]
 
 version 1.1a @2019 (sebastien.andre.288@gmail.com)
@@ -158,3 +159,4 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
              disklist.pl -i:serial YFJ4G2BD -locate
     -h
           Print this help.
+'''
