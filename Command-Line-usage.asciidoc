@@ -1,7 +1,8 @@
 ```
 disklist.pl [-i:<class> <entity>]* [-fs:<fstype>]* [-disk:<disktype>]* [-nolabel] [-multi[:<multitype>]* [-o:<otype>] [-c:<columns>]* [-sort:<column>]* [-all] [-long] [-short] [-static] [-smartctl] [-locate[:<duration]] [-h]
 
-version 1.1a @2019 (sebastien.andre.288@gmail.com)
+version 1.1c @2020 (sebastien.andre.288@gmail.com)
+      contributors (github.com/danielewood)
 
    List information about detected disks from a single command by merging results from multiple standard FreeBSD tools:
             > geom disk list
@@ -27,13 +28,13 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
    -i:<class> <entity>
           Filter devices/partitions that match the specified <entity> on the corresponding <class>
           Classes are:
-             dev       : Filter on a device name             (exemple: -i:dev ada0)
-             zpool     : Filter on a ZFS pool name           (exemple: -i:zpool tank)
-             part      : Filter on a partition name          (exemple: -i:part ada0p1)
-             gptid     : Filter on a gpt label               (exemple: -i:gptid gptid/fe38f700-829a-11e7-810a-00074304a2f0)
-             serial    : Filter on a Disk Serial number      (exemple: -i:serial YFJ4G2BD)
-             multipath : Filter on a SAS multipath disk name (exemple: -i:multipath multipath/disk1)
-             enclosure : Filter on a SAS enclosure location  (exemple: -i:enclosure 1#6), you can specify <enclosure> or <enclosure>#<slot>
+             dev       : Filter on a device name             (example: -i:dev ada0)
+             zpool     : Filter on a ZFS pool name           (example: -i:zpool tank)
+             part      : Filter on a partition name          (example: -i:part ada0p1)
+             gptid     : Filter on a gpt label               (example: -i:gptid gptid/fe38f700-829a-11e7-810a-00074304a2f0)
+             serial    : Filter on a Disk Serial number      (example: -i:serial YFJ4G2BD)
+             multipath : Filter on a SAS multipath disk name (example: -i:multipath multipath/disk1)
+             enclosure : Filter on a SAS enclosure location  (example: -i:enclosure 1#6), you can specify <enclosure> or <enclosure>#<slot>
 
           This argument can be set multiple times for specifying multiple filters.
 
@@ -46,13 +47,13 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
    -fs:<fstype>
           Filter devices/partitions that have a partition that match the specified file system type
           FileSystem types are:
-             all       : Accept any               partition type and disk not partitioned. (exemple: -fs:all)
-             none      : Accept only              disk not partitioned.                    (exemple: -fs:none)
-             any       : Accept any               partition type.                          (exemple: -fs:any)
-             zfs       : Accept only freebsd-zfs  partition type.                          (exemple: -fs:zfs)
-             swap      : Accept only freebsd-swap partition type.                          (exemple: -fs:swap)
-             boot      : Accept only bios-boot    partition type.                          (exemple: -fs:boot)
-             unknown   : Accept only unknown      partition type.                          (exemple: -fs:unknown)
+             all       : Accept any               partition type and disk not partitioned. (example: -fs:all)
+             none      : Accept only              disk not partitioned.                    (example: -fs:none)
+             any       : Accept any               partition type.                          (example: -fs:any)
+             zfs       : Accept only freebsd-zfs  partition type.                          (example: -fs:zfs)
+             swap      : Accept only freebsd-swap partition type.                          (example: -fs:swap)
+             boot      : Accept only bios-boot    partition type.                          (example: -fs:boot)
+             unknown   : Accept only unknown      partition type.                          (example: -fs:unknown)
 
           This argument can be set multiples times for specifying a list of fs types.
           By default this command use theses options : -fs:zfs -fs:none
@@ -60,11 +61,11 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
    -disk:<disktype>
           Filter devices/partitions that match the specified disk type
           Disk types are:
-             sdd       : Solid State Drive       (exemple: -disk:ssd)
-             hdd       : Spindle Drive           (exemple: -disk:hdd)
-             nvme      : NVME Solid State Drive  (exemple: -disk:nvme)
-             nvram     : NVRAM Drive             (exemple: -disk:nvram)
-             unknown   : Unknown drive type      (exemple: -disk:unknown)
+             sdd       : Solid State Drive       (example: -disk:ssd)
+             hdd       : Spindle Drive           (example: -disk:hdd)
+             nvme      : NVME Solid State Drive  (example: -disk:nvme)
+             nvram     : NVRAM Drive             (example: -disk:nvram)
+             unknown   : Unknown drive type      (example: -disk:unknown)
 
           This argument can be set multiples times for specifying a list of disk types
 
@@ -76,9 +77,9 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
    -multi[:<mode>]
           Filter devices/partitions that use SAS multipath and optionaly match the multipath mode (ACTIVE or PASSIVE)
           Multipath modes are:
-             none      : The disk device must not use SAS multipath                           (exemple: -multi:none)
-             active    : The disk device must     use SAS multipath and be the ACTIVE  device (exemple: -multi:active)
-             passive   : The disk device must     use SAS multipath and be the PASSIVE device (exemple: -multi:passive)
+             none      : The disk device must not use SAS multipath                           (example: -multi:none)
+             active    : The disk device must     use SAS multipath and be the ACTIVE  device (example: -multi:active)
+             passive   : The disk device must     use SAS multipath and be the PASSIVE device (example: -multi:passive)
 
           If no Multipath mode is specified, the disk device must use SAS multipath, whatever the mode of the device.
           This argument can be set multiples times
@@ -96,31 +97,34 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
           Specify a series of columns to report represented by <columns>. Each column has a symbol identifier.
           The order of a symbol identifier determines the order of the column in the report output.
           Columns identifiers are:
-             p         : Partition name                    (exemple: ada0p1)
-             P         : Partition type.                   (exemple: freebsd-zfs)
-             l         : Partition label (gptid).          (exemple: gptid/fe38f700-829a-11e7-810a-00074304a2f0)
-             z         : ZFS pool name                     (exemple: tank)
-             Z         : Partition location on the pool    (exemple: tank/mirror-0)
-             M         : ZFS mount point                   (exemple: /mnt/tank)
-             X         : Partition encryption algorithm    (exemple: AES-XTS)
+             p         : Partition name                    (example: ada0p1)
+             P         : Partition type.                   (example: freebsd-zfs)
+             l         : Partition label (gptid).          (example: gptid/fe38f700-829a-11e7-810a-00074304a2f0)
+             z         : ZFS pool name                     (example: tank)
+             Z         : Partition location on the pool    (example: tank/mirror-0)
+             M         : ZFS mount point                   (example: /mnt/tank)
+             X         : Partition encryption algorithm    (example: AES-XTS)
 
-             d         : device code                       (exemple: ada0)
-             t         : device sectorsize in Bytes        (exemple: 512)
+             d         : device code                       (example: ada0)
+             t         : device sectorsize in Bytes        (example: 512)
 
-             D         : Disk Description                  (exemple: HITACHI HUS72302CLAR2000)
-             U         : Disk size in Gb                   (exemple: 2000)
-             T         : Disk type                         (exemple: SSD)
-             S         : Disk Serial Number                (exemple: YFJ4G2BD)
-             R         : Disk Rotational speed             (exemple: 7200)
-             H         : Disk temperature in °C (smartctl) (exemple: 43°)
+             D         : Disk Description                  (example: HITACHI HUS72302CLAR2000)
+             U         : Disk size in Gb                   (example: 2000)
+             T         : Disk type                         (example: SSD)
+             S         : Disk Serial Number                (example: YFJ4G2BD)
+             R         : Disk Rotational speed             (example: 7200)
+             H         : Disk temperature in °C (smartctl) (example: 43°)
+             h         : Power on Hours         (smartctl) (example: 2711)
 
-             e         : Controller/Enclosure location     (exemple: SAS3008(0):1#6)
+             e         : Controller/Enclosure location     (example: SAS3008(0):1#6)
 
-             m         : SAS Multipath device              (exemple: multipath/disk1)
-             o         : SAS Multipath device mode         (exemple: ACTIVE or PASSIVE)
-             s         : SAS Multipath state               (exemple: OPTIMAL)
+             m         : SAS Multipath device              (example: multipath/disk1)
+             o         : SAS Multipath device mode         (example: ACTIVE or PASSIVE)
+             s         : SAS Multipath state               (example: OPTIMAL)
 
           Columns using "smartctl" will be reported only if the -smartctl switch is used.
+          Some of theses attributes are vendor specifics and may be not available (mainly for SAS devices)...
+
           You can add -short, -long switches for using a column profile + specified columns.
           In this case, the column order is based on the columns from the selected profile followed by the specified columns.
           If a column identifier appears more than once, the column will be reported multiple times.
@@ -134,10 +138,10 @@ version 1.1a @2019 (sebastien.andre.288@gmail.com)
           Columns identifiers are the same as used for -c:<columns> switch
 
     -all
-          Reports all columns. It's equivalent to -c:pPlzZMdtDUTSRHXemos
+          Reports all columns. It's equivalent to -c:pPlzZMdtDUTSRHhemosX
 
     -long
-          Reports on most of the columns and is the default. It's equivalent to -c:plzdDUTSRHXemos
+          Reports on most of the columns and is the default. It's equivalent to -c:plzdDUTSRHemosX
           Can be used in conjunction with -c: switch to add some columns to the -long profile.
 
     -short
